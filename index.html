@@ -46,13 +46,11 @@ const path=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect
 const rr=(x,y,w,h,r,f)=>{g.fillStyle=f;path(x,y,w,h,r);g.fill()};
 const wrap=(s,x,y,mw,lh,z,col,w)=>{font(z,w);let l="";for(const d of s.split(" ")){const n=l?l+" "+d:d;if(g.measureText(n).width>mw&&l){tx(l,x,y,z,col,w);y+=lh;l=d}else l=n}tx(l,x,y,z,col,w);return y+lh};
 const nl=(s,mw,z)=>{font(z);let l="",n=1;for(const d of s.split(" ")){const t=l?l+" "+d:d;if(g.measureText(t).width>mw&&l){n++;l=d}else l=t}return n};
-// цветная рамка, как на баннере нового сайта
-const stripe=(x,y,w,h)=>[LB,YE,RD].forEach((col,i)=>{g.fillStyle=col;g.fillRect(x,y+i*h/3,w,Math.ceil(h/3))});
 const clip=(x,y,w,h,draw)=>{g.save();path(x,y,w,h,12);g.clip();draw();g.restore()};
 const head=t=>{tx(t,M,y,16,DK,800);y+=14};
 let y=28;
 const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=NEW_LOGO});
-clip(M,y,CW,104,()=>{stripe(M+CW-44,y,44,104);g.fillStyle=RD;g.fillRect(M,y+88,CW,16)});
+clip(M,y,CW,104,()=>{g.fillStyle=RD;g.fillRect(M,y+88,CW,16)});
 if(im.width)g.drawImage(im,M,y+6,im.width*40/im.height,40);
 tx(ro?"Unim Generații":"Объединяем поколения",M,y+72,20,BL,800);
 y+=132;
@@ -74,7 +72,7 @@ if(i){rr(PX,y+9,116,24,4,WM);g.fillStyle=LN;g.fillRect(M,y+41,CW,1)}
 tx(s[4],PX+58,py,i?12:11,i?GN:WH,800,"center");y+=i?42:30});
 }else{
 y+=14;rr(M,y,CW,124,12,BL);
-clip(M,y,CW,124,()=>stripe(M+CW-44,y,44,124));
+
 tx(q(".kv small").textContent,M+22,y+32,13,WH,600);tx(q(".kv i").textContent,M+22,y+82,46,WH,800);tx(q(".kv span").textContent,M+22,y+108,14,WH);
 y+=138;source();y+=28;head(ks[0].textContent);
 qa(".kb").forEach((b,i)=>{const p=parseFloat(b.querySelector("s").style.width)/100;tx(b.querySelector("u").textContent,M,y+16,13,MU);rr(M+125,y,Math.max(8,(CW-265)*p),22,3,i?BL:"#C9C4B8");tx(b.querySelector("em").textContent,M+CW,y+16,13,DK,800,"right");y+=32});
@@ -97,8 +95,7 @@ if(ts.length){y+=18;head(ro?"Avantaje suplimentare":"Дополнительны�
 const w=(CW-14*(ts.length-1))/ts.length,lab=d=>d.textContent.replace(d.querySelector("i").textContent,"").trim(),h=Math.max(88,...ts.map(d=>nl(lab(d),w-106,13)*18+36));
 ts.forEach((d,i)=>{const x=M+i*(w+14),n=d.querySelector("i").textContent,cy=y+h/2,k=nl(lab(d),w-106,13);rr(x,y,w,h,12,WM);rr(x+14,cy-32,64,64,i?[32,4,4,4]:[4,32,4,4],i?BL:YE);tx(n,x+46,cy+8,n.length>3?17:25,i?WH:DK,800,"center");wrap(lab(d),x+90,cy-(k-1)*9+4,w-106,18,13,DK)});y+=h}
 const m=q(".kc2");
-if(m){y+=20;const t=s=>m.querySelector(s).textContent;rr(M,y,CW,76,12,DK);clip(M,y,CW,76,()=>stripe(M+CW-44,y,44,76));
-tx(t("small"),M+20,y+22,11,"#EBEEF7");tx(t("b"),M+20,y+44,18,WH,800);tx(t("span"),M+20,y+64,15,YE,700);y+=76}
+if(m){y+=20;const t=s=>m.querySelector(s).textContent;rr(M,y,CW,76,12,DK);tx(t("small"),M+20,y+22,11,"#EBEEF7");tx(t("b"),M+20,y+44,18,WH,800);tx(t("span"),M+20,y+64,15,YE,700);y+=76}
 y+=22;g.fillStyle=LN;g.fillRect(M,y,CW,1);
 y=wrap(q(".kf").textContent,M,y+20,CW,15,11,MU);
 tx("BC «Moldindconbank» S.A.",M,y+6,11,DK,700);y+=18;
